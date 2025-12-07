@@ -1,0 +1,416 @@
+/* --- CSS Variables --- */
+
+/* --- Light Mode Variables --- */
+:root {
+  --bg-color: #d9dedc;      
+  --navbar-bg: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --text-color: #0B2D22;
+  --text-muted: #5B6B63;
+  --primary-color: #059669;  
+  --primary-hover: #047857;
+  --secondary-bg: #E9F7F0;
+  --modal-overlay: rgba(2, 10, 6, 0.45);
+  --shadow: 0 6px 18px rgba(6, 18, 14, 0.06);
+  --radius: 12px;
+}
+
+/* --- Dark Mode Variables --- */
+body.dark-mode {
+  --bg-color: #071915;
+  --navbar-bg: #0E2A21;
+  --card-bg: #0D241E;
+  --text-color: #E6F6EF;
+  --text-muted: #90B6A6;
+  --primary-color: #34D399;
+  --primary-hover: #10B981;
+  --secondary-bg: #12362F;
+  --modal-overlay: rgba(0,0,0,0.6);
+  --shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+	background-color: var(--bg-color);
+	color: var(--text-color);
+	transition: background-color 0.3s;
+}
+
+
+
+/* --- Navigation --- */
+.navbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1rem 2rem;
+	background-color: var(--navbar-bg);
+	box-shadow: var(--shadow);
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+}
+
+.logo {
+	font-size: 1.5rem;
+	font-weight: 800;
+	color: var(--text-color);
+}
+
+.nav-links {
+	list-style: none;
+	display: flex;
+	gap: 20px;
+}
+
+.nav-links a {
+	text-decoration: none;
+	color: var(--text-muted);
+	font-weight: 500;
+}
+
+.nav-actions {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+
+#search-bar {
+	padding: 8px 16px;
+	border: 2px solid #180f0f;
+	border-radius: 20px;
+	outline: 2px solid red;
+}
+
+/* Theme Toggle Button Styling */
+#theme-toggle {
+	background-color: transparent;
+	border: 1px solid #180f0f;
+	cursor: pointer;
+	font-size: 1.3rem;
+	color: var(--text-color);
+
+	padding: 8px;
+	border-radius: 50%;
+	transition: color 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+#theme-toggle:hover {
+	background-color: var(--secondary-bg);
+	transform: rotate(15deg);
+}
+
+
+
+
+
+
+
+.cart-icon {
+	position: relative;
+	font-size: 1.2rem;
+	cursor: pointer;
+}
+
+#cart-count {
+	position: absolute;
+	top: -8px;
+	right: -8px;
+	background-color: var(--primary-color);
+	color: white;
+	
+	font-size: 0.7rem;
+	padding: 2px 6px;
+	border-radius: 50%;
+}
+
+/* --- Filters --- */
+.filters {
+	padding: 2rem;
+	text-align: center;
+}
+
+.category-buttons {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-top: 10px;
+}
+
+.filter-btn {
+	padding: 8px 20px;
+	border: none;
+	border-radius: 20px;
+	cursor: pointer;
+	background-color: #e0e0e0;
+	transition: 0.2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+	background-color: var(--primary-color);
+	color: white;
+}
+
+/* --- Product Grid --- */
+.product-container {
+	padding: 0 2rem 2rem;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 2rem;
+}
+
+/* --- Product Card --- */
+.card {
+	background-color: var(--card-bg);
+	border-radius: var(--radius);
+	overflow: hidden;
+	box-shadow: var(--shadow);
+	display: flex;
+	flex-direction: column;
+	transition: transform 0.3s;
+}
+
+.card:hover {
+	transform: translateY(-5px);
+}
+
+.card img {
+	width: 100%;
+	height: 220px;
+	object-fit: contain;
+}
+
+.card-content {
+	padding: 1.2rem;
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+}
+
+.card-header {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 0.5rem;
+}
+
+.card-title {
+	font-weight: 700;
+	font-size: 1.1rem;
+}
+
+.card-price {
+	font-weight: 800;
+	font-size: 1.1rem;
+}
+
+.card-actions {
+	display: flex;
+	gap: 10px;
+	margin-top: auto;
+	height: 45px;
+}
+
+/* Buttons */
+.view-btn {
+	flex: 1;
+	height: 100%;
+	background: transparent;
+	border: 1px solid #ddd;
+	color: var(--text-color);
+	border-radius: 8px;
+	cursor: pointer;
+}
+
+.view-btn:hover {
+	background: #a19d9d;
+}
+
+.dynamic-btn-wrapper {
+	flex: 1;
+	height: 100%;
+}
+
+.add-btn {
+	width: 100%;
+	height: 100%;
+	background: var(--primary-color);
+	color: white;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	font-weight: 10px;
+
+	
+}
+
+.add-btn:hover {
+	opacity: 0.9;
+	
+
+}
+
+/* Qty Control */
+.qty-control {
+	display: flex;
+	height: 100%;
+	width: 100%;
+	border: 1px solid var(--primary-color);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.qty-btn {
+	width: 35px;
+	background: var(--primary-color);
+	color: white;
+	border: none;
+	cursor: pointer;
+	font-size: 1.2rem;
+}
+
+.qty-val {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: bold;
+	background: var(--card-bg);
+}
+
+
+/* --- Product Detail Modal --- */
+.modal {
+	display: none;
+	position: fixed;
+	z-index: 2000;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background-color: var(--modal-overlay);
+	backdrop-filter: blur(5px);
+	justify-content: center;
+	align-items: center;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.modal.show {
+	display: flex;
+	opacity: 1;
+}
+
+.modal-content {
+	background-color: var(--card-bg);
+	padding: 2rem;
+	border-radius: 10px;
+	width: 95%;
+	max-width: 900px;
+	max-height: 90vh;
+	overflow-y: auto;
+
+	position: relative;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+	transform: scale(0.8);
+	transition: transform 0.3s ease;
+}
+
+.modal.show .modal-content {
+	transform: scale(1);
+}
+
+.close-btn {
+	position: absolute;
+	top: 15px;
+	right: 20px;
+	font-size: 2rem;
+	cursor: pointer;
+	color: var(--text-color);
+	z-index: 10;
+}
+
+.modal-body {
+	display: flex;
+	gap: 2rem;
+	flex-wrap: wrap;
+}
+
+
+.modal-image img {
+	width: 100%;
+	max-width: 450px;
+	height: auto;
+}
+
+
+.modal-info {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.modal-actions {
+	margin-top: 20px;
+	height: 40px;
+	max-width: 200px;
+}
+
+.badge {
+	display: inline-block;
+	background: #eee;
+	color: #333;
+	padding: 4px 8px;
+	border-radius: 4px;
+	font-size: 0.8rem;
+	width: fit-content;
+	margin-bottom: 10px;
+}
+
+.hidden {
+	display: none;
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 768px) {
+
+	
+	.nav-links {
+		display: none;
+	}
+
+	/* Make search bar visible but smaller to fit mobile screens */
+	#search-bar {
+		display: block;
+		width: 140px;
+		padding: 6px 12px;
+		font-size: 0.9rem;
+	}
+
+	.nav-actions {
+		gap: 8px;
+	}
+
+	
+	.modal-body {
+		flex-direction: column;
+		align-items: center;
+	}
+}
